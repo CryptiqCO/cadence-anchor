@@ -16,8 +16,7 @@ func NewLedger(seed string) Ledger {
 	return Ledger{head: sum[:]}
 }
 
-// Append folds entry into the chain and returns the new head as lowercase hex.
-// Append recomputes the head using the prior digest plus raw entry bytes.
+// Append hashes the prior head together with the entry, updates the ledger, and returns the new head as lowercase hex.
 func (l *Ledger) Append(entry string) string {
 	sum := sha256.Sum256(append(append([]byte{}, l.head...), []byte(entry)...))
 	l.head = sum[:]
