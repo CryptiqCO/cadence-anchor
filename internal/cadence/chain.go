@@ -1,4 +1,4 @@
-package cadence
+﻿package cadence
 
 import (
 	"crypto/sha256"
@@ -10,7 +10,7 @@ type Ledger struct {
 	head []byte
 }
 
-// NewLedger seeds the chain with a domain-separated genesis digest.
+// NewLedger seeds the chain with a domain-separated genesis digest for reproducible audits.
 func NewLedger(seed string) Ledger {
 	sum := sha256.Sum256([]byte("cadence-anchor:v1:" + seed))
 	return Ledger{head: sum[:]}
@@ -27,3 +27,4 @@ func (l *Ledger) Append(entry string) string {
 func (l Ledger) HeadHex() string {
 	return hex.EncodeToString(l.head)
 }
+
