@@ -9,3 +9,7 @@ Handy for demonstrating append-only transparency logs without pulling in a full 
 ```bash
 go run ./cmd/cadsum demo-seed ./testdata/events.txt
 ```
+
+## Safety
+
+Treat seeds like HSM artifactsâ€”rotate them when rebuilding demonstration environments.
