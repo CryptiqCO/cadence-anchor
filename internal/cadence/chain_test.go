@@ -27,3 +27,14 @@ func TestTamperChangesHead(t *testing.T) {
 		t.Fatalf("expected differing heads after divergent appends")
 	}
 }
+
+func TestMultipleAppendsExtendChain(t *testing.T) {
+	ledger := cadence.NewLedger("multi")
+	ledger.Append("one")
+	first := ledger.HeadHex()
+	ledger.Append("two")
+	second := ledger.HeadHex()
+	if first == second {
+		t.Fatalf("expected head to advance across appends")
+	}
+}
