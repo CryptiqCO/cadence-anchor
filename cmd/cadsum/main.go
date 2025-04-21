@@ -1,4 +1,4 @@
-package main
+﻿package main
 
 import (
 	"bufio"
@@ -11,7 +11,7 @@ import (
 
 func main() {
 	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: cadsum <seed> <path>")
+		fmt.Fprintln(os.Stderr, "usage: cadsum <seed> <transcript-path>")
 		os.Exit(1)
 	}
 
@@ -41,3 +41,4 @@ func main() {
 
 	fmt.Printf("entries=%d head=%s\n", count, ledger.HeadHex())
 }
+
