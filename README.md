@@ -14,3 +14,5 @@ go run ./cmd/cadsum demo-seed ./testdata/events.txt
 
 Treat seeds like HSM artifactsÃ¢â‚¬â€rotate them when rebuilding demonstration environments.
 
+
+Persist transcripts alongside terminal heads when handing evidence to reviewers.
